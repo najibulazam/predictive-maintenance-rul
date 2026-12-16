@@ -1,0 +1,17 @@
+# Datasets (5.9 GB): don't push these, give the download links in the README
+data/
+
+# Python environment & cache
+.venv/
+__pycache__/
+*.pyc
+
+# Big training outputs (can be rebuilt by running the scripts)
+artifacts/**/*.joblib
+artifacts/**/*.parquet
+artifacts/**/*.pt
+artifacts/*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
