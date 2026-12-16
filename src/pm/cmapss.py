@@ -123,6 +123,16 @@ def _rolling_slope(s: pd.Series, w: int) -> pd.Series:
     return (cov / var).fillna(0.0)
 
 
+BASELINE = 20
+
+
+def _causal_baseline(v: pd.Series) -> pd.Series:
+    b = v.expanding().mean()
+    if len(b) > BASELINE:
+        b.iloc[BASELINE:] = b.iloc[BASELINE - 1]
+    return b
+
+
 def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     """Causal per-engine rolling features (only past and current cycles are used)."""
     df = df.sort_values(["engine_id", "cycle"]).reset_index(drop=True)
@@ -141,6 +151,9 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
         feats[f"{s}_p2p30"] = x.transform(lambda v: v.rolling(30, min_periods=1).max() - v.rolling(30, min_periods=1).min())
         feats[f"{s}_ewm"] = x.transform(lambda v: v.ewm(alpha=0.1).mean())
         feats[f"{s}_delta"] = df[s] - feats[f"{s}_ewm"]  # deviation from smoothed trend
+        # deviation from the engine's OWN early-life baseline (engines start with different
+        # initial wear). Causal: baseline = expanding mean, frozen after the first BASELINE cycles.
+        feats[f"{s}_dev"] = feats[f"{s}_ewm"] - x.transform(_causal_baseline)
     F = pd.DataFrame(feats)
     meta_cols = ["subset", "engine_id", "unit", "cycle", "rul", "op_cond", "n_conditions", "n_faults"] + SETTINGS
     meta = df[[c for c in meta_cols if c in df.columns]]

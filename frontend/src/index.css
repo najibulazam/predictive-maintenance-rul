@@ -122,3 +122,8 @@ select { background: var(--surface); border: 1px solid var(--border); border-rad
 .tbl th.num, .tbl td.num { text-align: right; }
 .shaplist { margin: 4px 0 0; padding-left: 18px; font-size: 12px; }
 .shaplist li { margin: 2px 0; }
+
+.split-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+.split-box { border: 1px solid var(--border); border-left: 4px solid; border-radius: 8px; padding: 10px 14px; }
+.split-bad { border-left-color: var(--critical); }
+.split-good { border-left-color: var(--good); }

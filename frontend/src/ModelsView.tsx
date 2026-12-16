@@ -37,6 +37,20 @@ export default function ModelsView({ theme, m }: { theme: Theme; m: any }) {
           </tbody>
         </table>
         <p className="muted small">Test = last recorded cycle of each of the 707 NASA test engines vs. official true RUL. NASA score: asymmetric PHM08 penalty (late predictions cost more), lower is better.{lstm && " *LSTM: held-out-engine validation RMSE."}</p>
+        {cm.rul.LightGBM?.test_all_cycles_by_true_rul && (
+          <>
+            <h3 style={{ marginTop: 14 }}>Where is the error? LightGBM, all test cycles, by true remaining life</h3>
+            <table className="tbl">
+              <thead><tr><th>True RUL (cycles)</th><th className="num">RMSE</th><th className="num">MAE</th><th className="num">Cycles</th></tr></thead>
+              <tbody>
+                {Object.entries(cm.rul.LightGBM.test_all_cycles_by_true_rul).map(([k, r]: any) => (
+                  <tr key={k}><td>{k}</td><td className="num">{f(r.rmse)}</td><td className="num">{f(r.mae)}</td><td className="num">{r.n.toLocaleString()}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="muted small">The model is trained on RUL capped at {cm.meta.rul_cap}: early in life degradation is invisible, so engines with more than {cm.meta.rul_cap} cycles left are all reported as about {cm.meta.rul_cap}. The error that matters, close to failure, is much smaller.</p>
+          </>
+        )}
       </div>
 
       <div className="grid2">
@@ -86,7 +100,7 @@ export default function ModelsView({ theme, m }: { theme: Theme; m: any }) {
               <Plot theme={theme} height={420} data={[{
                 type: "bar", orientation: "h",
                 x: sh.failure.by_sensor.slice(0, 14).reverse().map((d: any) => d.mean_abs_shap),
-                y: sh.failure.by_sensor.slice(0, 14).reverse().map((d: any) => `${d.name} · ${d.description}`),
+                y: sh.failure.by_sensor.slice(0, 14).reverse().map((d: any) => (d.name === d.description ? (d.name === "cycle" ? "Operating cycles so far" : d.name) : `${d.name} · ${d.description}`)),
                 marker: { color: theme.series[0] }, hovertemplate: "%{y}<br>mean |SHAP| %{x:.3f}<extra></extra>",
               }]} layout={{ margin: { l: 230, r: 16, t: 10, b: 40 }, hovermode: "closest", bargap: 0.35, xaxis: { title: { text: "mean |SHAP| (log-odds)" } } }} />
             </div>
@@ -123,6 +137,35 @@ export default function ModelsView({ theme, m }: { theme: Theme; m: any }) {
             <h2>Bearing fault diagnosis (Paderborn, vibration + motor current)</h2>
             <p className="muted">{pb.n_bearings} physical bearings, {pb.n_segments.toLocaleString()} 0.5-s segments. Classes: {pb.labels.join(", ")}.
               {" "}Splits by <b>bearing</b>, never by segment, so the test bearings are always unseen.</p>
+            {pb.split_comparison && (
+              <div className="split-compare">
+                <div className="split-box split-bad">
+                  <div className="kpi-label">Random segment split ✕ leaky</div>
+                  <div className="kpi-value">{pct(pb.split_comparison.random_segment_split_LEAKY.macro_f1)}</div>
+                  <div className="kpi-sub">macro F1: segments of the same bearing on both sides, so the model memorises bearings</div>
+                </div>
+                <div className="split-box split-good">
+                  <div className="kpi-label">Bearing-wise split ✓ honest</div>
+                  <div className="kpi-value">{pct(pb.split_comparison.bearing_wise_split.macro_f1)}</div>
+                  <div className="kpi-sub">macro F1 on bearings the model has never seen: the real-world number</div>
+                </div>
+              </div>
+            )}
+            {pb.task_variants && (
+              <table className="tbl" style={{ marginTop: 12 }}>
+                <thead><tr><th>Task (bearing-wise, LightGBM)</th><th className="num">Macro F1</th><th className="num">Accuracy</th><th className="num">Bearing-level acc.</th></tr></thead>
+                <tbody>
+                  <tr><td>4 classes: healthy / outer / inner / outer+inner</td><td className="num">{pct(pb.cv.LightGBM.macro_f1)}</td>
+                    <td className="num">{pct(pb.cv.LightGBM.accuracy)}</td><td className="num">{pct(pb.cv.LightGBM.bearing_level_accuracy)}</td></tr>
+                  {pb.task_variants["3class_no_KB"] && <tr><td>3 classes (without mixed outer+inner)</td>
+                    <td className="num">{pct(pb.task_variants["3class_no_KB"].macro_f1)}</td><td className="num">{pct(pb.task_variants["3class_no_KB"].accuracy)}</td>
+                    <td className="num">{pct(pb.task_variants["3class_no_KB"].bearing_level_accuracy)}</td></tr>}
+                  {pb.task_variants.binary_healthy_vs_damaged && <tr><td>Healthy vs damaged</td>
+                    <td className="num">{pct(pb.task_variants.binary_healthy_vs_damaged.macro_f1)}</td><td className="num">{pct(pb.task_variants.binary_healthy_vs_damaged.accuracy)}</td>
+                    <td className="num">{pct(pb.task_variants.binary_healthy_vs_damaged.bearing_level_accuracy)}</td></tr>}
+                </tbody>
+              </table>
+            )}
           </div>
           <div className="grid2">
             <div className="card">

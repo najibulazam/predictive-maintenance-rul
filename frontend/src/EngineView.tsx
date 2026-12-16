@@ -96,6 +96,7 @@ export default function EngineView({ theme }: { theme: Theme }) {
   const [cycle, setCycle] = useState<number>();
   const [d, setD] = useState<EngineDetail>();
   const [group, setGroup] = useState("temperature");
+  const [rawView, setRawView] = useState(false);
   const [shapTarget, setShapTarget] = useState<"failure" | "rul">("failure");
   const [err, setErr] = useState<string>();
 
@@ -177,6 +178,10 @@ export default function EngineView({ theme }: { theme: Theme }) {
         <div className="card">
           <div className="row-between">
             <h3>Sensor trends</h3>
+            <div className="seg" role="tablist" aria-label="Sensor scale">
+              <button className={!rawView ? "on" : ""} onClick={() => setRawView(false)}>normalised</button>
+              <button className={rawView ? "on" : ""} onClick={() => setRawView(true)}>raw</button>
+            </div>
             <div className="seg" role="tablist">
               {GROUPS.map((g) => (
                 <button key={g} role="tab" aria-selected={g === group} className={g === group ? "on" : ""} onClick={() => setGroup(g)}>{g}</button>
@@ -187,13 +192,15 @@ export default function EngineView({ theme }: { theme: Theme }) {
             {sensorsInGroup.map(([k, s]) => (
               <div key={k}>
                 <div className="small-title">{s.label}</div>
-                <Plot theme={theme} height={170} data={[{ x: d.sensor_cycles, y: s.values, mode: "lines", name: s.label,
+                <Plot theme={theme} height={170} data={[{ x: rawView ? d.sensor_cycles : h.cycle, y: rawView ? s.values : s.normalized, mode: "lines", name: s.label,
                   line: { color: theme.series[0], width: 1.5 } }]}
                   layout={{ shapes: cursor, margin: { l: 52, r: 8, t: 8, b: 30 }, hovermode: "x" }} />
               </div>
             ))}
           </div>
-          <p className="muted small">Raw sensor readings. FD002 and FD004 jump between 6 flight conditions; the models use condition-normalised values.</p>
+          <p className="muted small">{rawView
+            ? "Raw sensor readings. In FD002/FD004 they jump between 6 flight conditions, which hides the degradation trend."
+            : "Normalised: z-score within each flight condition, smoothed (EWM), in standard deviations. This is what the models see, and the degradation trend is visible."}</p>
         </div>
 
         <div className="card">

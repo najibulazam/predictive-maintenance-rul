@@ -37,7 +37,7 @@ export type EngineDetail = {
     health_score: number[];
     anomaly_norm: number[];
   };
-  sensors: Record<string, { label: string; group: string; values: number[] }>;
+  sensors: Record<string, { label: string; group: string; values: number[]; normalized: number[] }>;
   sensor_cycles: number[];
   explanation: { rul: ShapPack; failure: ShapPack };
   explain_latency_ms: number;

@@ -1,0 +1,297 @@
+{
+ "definition": "IMS bearing anomaly detection + health index.\n\n* Each bearing's features are normalised against its own early-life baseline\n  (first 15 % of its SNAPSHOTS) -> machine-independent deviation features.\n  Snapshot count, not wall-clock time: test 1 has recording gaps of up to 148 h and the\n  rig's vibration level shifts after a restart, so a time-based baseline would only see\n  the pre-gap regime.\n* Isolation Forest is trained on healthy data only (first 30 % of every bearing's snapshots).\n* Evaluation is bearing-wise (leave-one-test-out: the model never sees the test it scores).\n  Positives  = failed bearings in the final 10 % of their run.\n  Negatives  = every bearing in the first 50 % of life + non-failed bearings all the way through.\n  The ambiguous middle part of a failing bearing is not scored.\n* Per-bearing threshold = max(global threshold, 99.5th pct of the bearing's own start-up scores).\n* Early-warning lead time: first persistent alarm (10 consecutive snapshots) before failure.",
+ "precision": 0.5552505147563487,
+ "recall": 0.5815959741193386,
+ "f1": 0.5681179775280899,
+ "roc_auc": 0.9522079463486722,
+ "bearings": [
+  {
+   "test": 1,
+   "bearing": 1,
+   "failed": false,
+   "failure_mode": "none",
+   "run_hours": 827.5588888888889,
+   "first_alarm_hours_before_end": null,
+   "first_alarm_life_frac": null,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 1,
+   "bearing": 2,
+   "failed": false,
+   "failure_mode": "none",
+   "run_hours": 827.5588888888889,
+   "first_alarm_hours_before_end": 9.706666666666667,
+   "first_alarm_life_frac": 0.9882707239363966,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 1,
+   "bearing": 3,
+   "failed": true,
+   "failure_mode": "inner race",
+   "run_hours": 827.5588888888889,
+   "first_alarm_hours_before_end": 63.71666666666667,
+   "first_alarm_life_frac": 0.9230064862789221,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 1,
+   "bearing": 4,
+   "failed": true,
+   "failure_mode": "roller element",
+   "run_hours": 827.5588888888889,
+   "first_alarm_hours_before_end": 118.76472222222222,
+   "first_alarm_life_frac": 0.8564878900863718,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 2,
+   "bearing": 1,
+   "failed": true,
+   "failure_mode": "outer race",
+   "run_hours": 163.83333333333334,
+   "first_alarm_hours_before_end": 59.833333333333336,
+   "first_alarm_life_frac": 0.6347914547304171,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 2,
+   "bearing": 2,
+   "failed": false,
+   "failure_mode": "none",
+   "run_hours": 163.83333333333334,
+   "first_alarm_hours_before_end": 13.666666666666666,
+   "first_alarm_life_frac": 0.9165818921668362,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 2,
+   "bearing": 3,
+   "failed": false,
+   "failure_mode": "none",
+   "run_hours": 163.83333333333334,
+   "first_alarm_hours_before_end": 2.0,
+   "first_alarm_life_frac": 0.987792472024415,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 2,
+   "bearing": 4,
+   "failed": false,
+   "failure_mode": "none",
+   "run_hours": 163.83333333333334,
+   "first_alarm_hours_before_end": 16.5,
+   "first_alarm_life_frac": 0.8992878942014242,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 3,
+   "bearing": 1,
+   "failed": false,
+   "failure_mode": "none",
+   "run_hours": 1073.2525,
+   "first_alarm_hours_before_end": 57.5,
+   "first_alarm_life_frac": 0.9464245366304761,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 3,
+   "bearing": 2,
+   "failed": false,
+   "failure_mode": "none",
+   "run_hours": 1073.2525,
+   "first_alarm_hours_before_end": 13.166666666666666,
+   "first_alarm_life_frac": 0.9877319953443698,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 3,
+   "bearing": 3,
+   "failed": true,
+   "failure_mode": "outer race",
+   "run_hours": 1073.2525,
+   "first_alarm_hours_before_end": 40.666666666666664,
+   "first_alarm_life_frac": 0.9621089476459019,
+   "alarm_fraction_first_half": 0.0
+  },
+  {
+   "test": 3,
+   "bearing": 4,
+   "failed": false,
+   "failure_mode": "none",
+   "run_hours": 1073.2525,
+   "first_alarm_hours_before_end": 671.6827777777778,
+   "first_alarm_life_frac": 0.3741614598822013,
+   "alarm_fraction_first_half": 0.011104060913705584
+  }
+ ],
+ "shap_top_features": [
+  {
+   "feature": "vib_band5_energy",
+   "mean_abs_shap": 0.4982960460869338
+  },
+  {
+   "feature": "vib_band2_energy",
+   "mean_abs_shap": 0.4852370425262532
+  },
+  {
+   "feature": "vib_p2p",
+   "mean_abs_shap": 0.47265367163272204
+  },
+  {
+   "feature": "vib_rms",
+   "mean_abs_shap": 0.39769066208593556
+  },
+  {
+   "feature": "vib_band3_energy",
+   "mean_abs_shap": 0.38411497635352715
+  },
+  {
+   "feature": "vib_band7_energy",
+   "mean_abs_shap": 0.38204785440210387
+  },
+  {
+   "feature": "vib_band6_energy",
+   "mean_abs_shap": 0.3806022561674047
+  },
+  {
+   "feature": "vib_std",
+   "mean_abs_shap": 0.34629550819968635
+  },
+  {
+   "feature": "vib_band4_energy",
+   "mean_abs_shap": 0.3399516145340398
+  },
+  {
+   "feature": "vib_band1_energy",
+   "mean_abs_shap": 0.30982778341503436
+  },
+  {
+   "feature": "vib_band0_energy",
+   "mean_abs_shap": 0.3004886279323615
+  },
+  {
+   "feature": "vib_shape",
+   "mean_abs_shap": 0.2895586723424845
+  },
+  {
+   "feature": "vib_kurtosis",
+   "mean_abs_shap": 0.2827485207941939
+  },
+  {
+   "feature": "vib_impulse",
+   "mean_abs_shap": 0.27249757063796787
+  },
+  {
+   "feature": "vib_crest",
+   "mean_abs_shap": 0.2673748428855274
+  }
+ ],
+ "shap_failed_bearings": {
+  "T1B3": [
+   {
+    "feature": "vib_impulse",
+    "contribution": 0.6584186333116362
+   },
+   {
+    "feature": "vib_kurtosis",
+    "contribution": 0.610125759558292
+   },
+   {
+    "feature": "vib_crest",
+    "contribution": 0.5933682411410509
+   },
+   {
+    "feature": "vib_p2p",
+    "contribution": 0.5853845125450354
+   },
+   {
+    "feature": "vib_shape",
+    "contribution": 0.48201495468743016
+   },
+   {
+    "feature": "vib_env_bpfi",
+    "contribution": 0.4052841446451591
+   }
+  ],
+  "T1B4": [
+   {
+    "feature": "vib_band5_energy",
+    "contribution": 0.688163136806025
+   },
+   {
+    "feature": "vib_band2_energy",
+    "contribution": 0.6125122411099517
+   },
+   {
+    "feature": "vib_p2p",
+    "contribution": 0.5766337658408448
+   },
+   {
+    "feature": "vib_band6_energy",
+    "contribution": 0.5302585217483157
+   },
+   {
+    "feature": "vib_band7_energy",
+    "contribution": 0.5279976602967215
+   },
+   {
+    "feature": "vib_rms",
+    "contribution": 0.5060534736443567
+   }
+  ],
+  "T2B1": [
+   {
+    "feature": "vib_band2_energy",
+    "contribution": 0.5710502926465222
+   },
+   {
+    "feature": "vib_band5_energy",
+    "contribution": 0.5578717879270836
+   },
+   {
+    "feature": "vib_p2p",
+    "contribution": 0.5521265470444093
+   },
+   {
+    "feature": "vib_fft_peak_amp",
+    "contribution": 0.5095737752839157
+   },
+   {
+    "feature": "vib_band7_energy",
+    "contribution": 0.4487812417853496
+   },
+   {
+    "feature": "vib_band6_energy",
+    "contribution": 0.43322526558972696
+   }
+  ],
+  "T3B3": [
+   {
+    "feature": "vib_band2_energy",
+    "contribution": 0.5816571471239247
+   },
+   {
+    "feature": "vib_band5_energy",
+    "contribution": 0.5691114634320702
+   },
+   {
+    "feature": "vib_p2p",
+    "contribution": 0.5653601547088166
+   },
+   {
+    "feature": "vib_fft_peak_amp",
+    "contribution": 0.49995044883875195
+   },
+   {
+    "feature": "vib_band7_energy",
+    "contribution": 0.4510222235925888
+   },
+   {
+    "feature": "vib_band6_energy",
+    "contribution": 0.4442522972914534
+   }
+  ]
+ }
+}

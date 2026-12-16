@@ -23,7 +23,7 @@ import xgboost as xgb
 from sklearn.ensemble import IsolationForest, RandomForestClassifier
 from sklearn.metrics import (classification_report, confusion_matrix, f1_score,
                              precision_score, recall_score, roc_auc_score)
-from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.preprocessing import LabelEncoder
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -99,15 +99,47 @@ def main():
                                         if k in ("macro_f1", "accuracy", "macro_precision", "macro_recall")}
         print("ablation", fs_name, metrics["ablation"][fs_name], flush=True)
 
-    # 3) artificial -> real damage transfer (outer/inner/healthy only)
-    tr_m = df.bearing.isin(["K001", "K002", "K003"]) | (df.damage == "artificial")
-    te_m = (df.bearing.isin(["K004", "K005", "K006"]) | (df.damage == "real")) & (df.fault != "outer+inner")
-    for name, mdl in models(len(labels)).items():
-        m = type(mdl)(**mdl.get_params()).fit(X[tr_m], y[tr_m])
+    # 3) artificial -> real damage transfer (healthy / outer / inner only: there is no artificial KB)
+    tr_m = (df.bearing.isin(["K001", "K002", "K003"]) | (df.damage == "artificial")).to_numpy()
+    te_m = ((df.bearing.isin(["K004", "K005", "K006"]) | (df.damage == "real")) & (df.fault != "outer+inner")).to_numpy()
+    le3 = LabelEncoder().fit(df.fault[tr_m])  # 3 classes, re-encoded 0..2
+    labels3 = list(le3.classes_)
+    y3_tr, y3_te = le3.transform(df.fault[tr_m]), le3.transform(df.fault[te_m])
+    for name, mdl in models(len(labels3)).items():
+        m = type(mdl)(**mdl.get_params()).fit(X[tr_m], y3_tr)
         p = m.predict(X[te_m]).ravel()
-        metrics["artificial_to_real"][name] = {k: v for k, v in summarise(y[te_m], p, labels).items()
+        metrics["artificial_to_real"][name] = {k: v for k, v in summarise(y3_te, p, labels3).items()
                                                if k != "report"}
+        metrics["artificial_to_real"][name]["labels"] = labels3
         print("art->real", name, round(metrics["artificial_to_real"][name]["macro_f1"], 3), flush=True)
+
+    # 3b) Why the split matters: the SAME model with a random segment-level split (leaky:
+    #     segments of one bearing land on both sides, so it memorises bearings, not faults)
+    oof = np.zeros(len(df), dtype=int)
+    for tr, va in StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED).split(X, y):
+        oof[va] = models(len(labels))["LightGBM"].fit(X.iloc[tr], y[tr]).predict(X.iloc[va]).ravel()
+    leaky = summarise(y, oof, labels)
+    metrics["split_comparison"] = {
+        "random_segment_split_LEAKY": {k: leaky[k] for k in ("macro_f1", "accuracy")},
+        "bearing_wise_split": {k: metrics["cv"]["LightGBM"][k] for k in ("macro_f1", "accuracy")},
+    }
+    print("split comparison", metrics["split_comparison"], flush=True)
+
+    # 3c) easier task variants, bearing-wise: healthy vs damaged, and 3 classes without KB
+    for task, ycol in (("binary_healthy_vs_damaged", np.where(df.fault == "healthy", "healthy", "damaged")),
+                       ("3class_no_KB", df.fault.where(df.fault != "outer+inner"))):
+        keep = np.asarray(pd.notna(ycol))
+        yy = LabelEncoder().fit_transform(np.asarray(ycol)[keep])
+        Xk, gk = X[keep], groups[keep]
+        oof = np.zeros(len(yy), dtype=int)
+        for tr, va in StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED).split(Xk, yy, gk):
+            oof[va] = models(2)["LightGBM"].fit(Xk.iloc[tr], yy[tr]).predict(Xk.iloc[va]).ravel()
+        vote = pd.DataFrame({"b": gk, "p": oof, "y": yy}).groupby("b").agg(
+            p=("p", lambda s: s.mode().iloc[0]), y=("y", "first"))
+        metrics.setdefault("task_variants", {})[task] = {
+            "macro_f1": float(f1_score(yy, oof, average="macro")), "accuracy": float(np.mean(yy == oof)),
+            "bearing_level_accuracy": float((vote.p == vote.y).mean())}
+        print(task, metrics["task_variants"][task], flush=True)
 
     # 4) Isolation Forest: trained on healthy bearings only, bearing-wise
     healthy_b = sorted(df[df.fault == "healthy"].bearing.unique())

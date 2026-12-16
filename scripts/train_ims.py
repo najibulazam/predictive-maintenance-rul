@@ -1,13 +1,17 @@
 """IMS bearing anomaly detection + health index.
 
 * Each bearing's features are normalised against its own early-life baseline
-  (first 10 % of the test) -> machine-independent deviation features.
-* Isolation Forest is trained on healthy data only (first 30 % of every bearing's life).
+  (first 15 % of its SNAPSHOTS) -> machine-independent deviation features.
+  Snapshot count, not wall-clock time: test 1 has recording gaps of up to 148 h and the
+  rig's vibration level shifts after a restart, so a time-based baseline would only see
+  the pre-gap regime.
+* Isolation Forest is trained on healthy data only (first 30 % of every bearing's snapshots).
 * Evaluation is bearing-wise (leave-one-test-out: the model never sees the test it scores).
   Positives  = failed bearings in the final 10 % of their run.
   Negatives  = every bearing in the first 50 % of life + non-failed bearings all the way through.
   The ambiguous middle part of a failing bearing is not scored.
-* Early-warning lead time: first persistent alarm (5 consecutive snapshots) before failure.
+* Per-bearing threshold = max(global threshold, 99.5th pct of the bearing's own start-up scores).
+* Early-warning lead time: first persistent alarm (10 consecutive snapshots) before failure.
 """
 from __future__ import annotations
 
@@ -27,14 +31,16 @@ from pm import ARTIFACTS, N_JOBS  # noqa: E402
 
 OUT = ARTIFACTS / "ims"
 SEED = 42
-PERSIST = 5
+PERSIST = 10  # ~100 min of consecutive alarms
+BASELINE_FRAC = 0.15
+HEALTHY_FRAC = 0.30
 
 
 def normalise(df: pd.DataFrame, feats: list[str]) -> pd.DataFrame:
     out = df.copy()
     for _, idx in df.groupby(["test", "bearing"]).groups.items():
         sub = df.loc[idx]
-        base = sub[sub.life_frac <= 0.10][feats]
+        base = sub[sub.idx_frac <= BASELINE_FRAC][feats]
         med = base.median()
         iqr = (base.quantile(0.75) - base.quantile(0.25)).replace(0, np.nan)
         scale = iqr.fillna(base.std()).replace(0, 1.0)
@@ -52,6 +58,7 @@ def alarm_series(score: pd.Series, thr: float) -> pd.Series:
 def main():
     df = pd.read_parquet(OUT / "ims_features.parquet")
     feats = [c for c in df.columns if c.startswith("vib_")]
+    df["idx_frac"] = df.groupby(["test", "bearing"]).cumcount() / df.groupby(["test", "bearing"]).timestamp.transform("size")
     dn = normalise(df, feats)
     dn[feats] = dn[feats].clip(-50, 50)
 
@@ -61,12 +68,18 @@ def main():
     dn["anomaly_score"] = np.nan
     dn["threshold"] = np.nan
     for t in sorted(dn.test.unique()):  # leave-one-test-out
-        tr = dn[(dn.test != t) & (dn.life_frac <= 0.30)]
+        tr = dn[(dn.test != t) & (dn.idx_frac <= HEALTHY_FRAC)]
         iso = IsolationForest(n_estimators=300, random_state=SEED, n_jobs=N_JOBS).fit(tr[feats])
         thr = float(np.quantile(-iso.score_samples(tr[feats]), 0.995))
         m = dn.test == t
         dn.loc[m, "anomaly_score"] = -iso.score_samples(dn.loc[m, feats])
         dn.loc[m, "threshold"] = thr
+        # commissioning calibration: a new machine's own healthy start-up period
+        # (the same baseline window used for normalisation) can only raise its threshold
+        for b in dn.loc[m, "bearing"].unique():
+            mb = m & (dn.bearing == b)
+            own = dn.loc[mb & (dn.idx_frac <= BASELINE_FRAC), "anomaly_score"]
+            dn.loc[mb, "threshold"] = max(thr, float(np.quantile(own, 0.995)))
 
     dn["alarm"] = False
     for _, idx in dn.groupby(["test", "bearing"]).groups.items():
@@ -96,7 +109,7 @@ def main():
     print(json.dumps(metrics, indent=1, default=str)[:3000])
 
     # Final model on all healthy data, + SHAP on the Isolation Forest
-    healthy = dn[dn.life_frac <= 0.30]
+    healthy = dn[dn.idx_frac <= HEALTHY_FRAC]
     iso = IsolationForest(n_estimators=300, random_state=SEED, n_jobs=N_JOBS).fit(healthy[feats])
     thr = float(np.quantile(-iso.score_samples(healthy[feats]), 0.995))
     expl = shap.TreeExplainer(iso)

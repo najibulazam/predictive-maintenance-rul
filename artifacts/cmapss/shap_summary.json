@@ -1,0 +1,608 @@
+{
+ "rul": {
+  "top_features": [
+   {
+    "feature": "s11_dev",
+    "mean_abs_shap": 10.622592582694178
+   },
+   {
+    "feature": "s4_dev",
+    "mean_abs_shap": 6.906476691010646
+   },
+   {
+    "feature": "cycle",
+    "mean_abs_shap": 5.744754835779342
+   },
+   {
+    "feature": "s2_dev",
+    "mean_abs_shap": 2.7993597873740765
+   },
+   {
+    "feature": "s17_dev",
+    "mean_abs_shap": 2.5385449284121115
+   },
+   {
+    "feature": "s11_mean5",
+    "mean_abs_shap": 1.8974058376682192
+   },
+   {
+    "feature": "s15_dev",
+    "mean_abs_shap": 1.6594866796339363
+   },
+   {
+    "feature": "s9_dev",
+    "mean_abs_shap": 1.5210455343123985
+   },
+   {
+    "feature": "s14_dev",
+    "mean_abs_shap": 1.2680301005829069
+   },
+   {
+    "feature": "s3_dev",
+    "mean_abs_shap": 1.0311228198974909
+   },
+   {
+    "feature": "s12_dev",
+    "mean_abs_shap": 0.6851450779690695
+   },
+   {
+    "feature": "s14_slope30",
+    "mean_abs_shap": 0.6439219317764233
+   },
+   {
+    "feature": "s7_dev",
+    "mean_abs_shap": 0.622446891230514
+   },
+   {
+    "feature": "s11_mean15",
+    "mean_abs_shap": 0.5740207842550992
+   },
+   {
+    "feature": "s17_mean15",
+    "mean_abs_shap": 0.5607034831532347
+   },
+   {
+    "feature": "s9_slope30",
+    "mean_abs_shap": 0.55063800169651
+   },
+   {
+    "feature": "s21_dev",
+    "mean_abs_shap": 0.5506132530363304
+   },
+   {
+    "feature": "s3_mean15",
+    "mean_abs_shap": 0.49134190237242953
+   },
+   {
+    "feature": "s17_ewm",
+    "mean_abs_shap": 0.4532187707426199
+   },
+   {
+    "feature": "s20_dev",
+    "mean_abs_shap": 0.43166817955662906
+   },
+   {
+    "feature": "s4_mean5",
+    "mean_abs_shap": 0.4164129137143056
+   },
+   {
+    "feature": "s2_mean15",
+    "mean_abs_shap": 0.3211091098364589
+   },
+   {
+    "feature": "s15_mean15",
+    "mean_abs_shap": 0.2766058433072452
+   },
+   {
+    "feature": "s2_ewm",
+    "mean_abs_shap": 0.23163152706022025
+   },
+   {
+    "feature": "s8_dev",
+    "mean_abs_shap": 0.23038346109528873
+   }
+  ],
+  "by_sensor": [
+   {
+    "sensor": "s11",
+    "name": "Ps30",
+    "description": "HPC outlet static pressure",
+    "mean_abs_shap": 13.953527890086333
+   },
+   {
+    "sensor": "s4",
+    "name": "T50",
+    "description": "LPT outlet temperature",
+    "mean_abs_shap": 8.128992113618983
+   },
+   {
+    "sensor": "cycle",
+    "name": "cycle",
+    "description": "cycle",
+    "mean_abs_shap": 5.744754835779342
+   },
+   {
+    "sensor": "s17",
+    "name": "htBleed",
+    "description": "Bleed enthalpy",
+    "mean_abs_shap": 4.228444850035687
+   },
+   {
+    "sensor": "s2",
+    "name": "T24",
+    "description": "LPC outlet temperature",
+    "mean_abs_shap": 3.7764674494667743
+   },
+   {
+    "sensor": "s15",
+    "name": "BPR",
+    "description": "Bypass ratio",
+    "mean_abs_shap": 2.817836883918756
+   },
+   {
+    "sensor": "s9",
+    "name": "Nc",
+    "description": "Physical core speed",
+    "mean_abs_shap": 2.5007266313948153
+   },
+   {
+    "sensor": "s14",
+    "name": "NRc",
+    "description": "Corrected core speed",
+    "mean_abs_shap": 2.4038956776665685
+   },
+   {
+    "sensor": "s3",
+    "name": "T30",
+    "description": "HPC outlet temperature",
+    "mean_abs_shap": 2.3155147922215833
+   },
+   {
+    "sensor": "s12",
+    "name": "phi",
+    "description": "Fuel flow / Ps30 ratio",
+    "mean_abs_shap": 1.4521647741009895
+   },
+   {
+    "sensor": "s7",
+    "name": "P30",
+    "description": "HPC outlet pressure",
+    "mean_abs_shap": 1.153666514431937
+   },
+   {
+    "sensor": "s13",
+    "name": "NRf",
+    "description": "Corrected fan speed",
+    "mean_abs_shap": 0.9188269628300524
+   },
+   {
+    "sensor": "s21",
+    "name": "W32",
+    "description": "LPT coolant bleed",
+    "mean_abs_shap": 0.8260945874287164
+   },
+   {
+    "sensor": "s8",
+    "name": "Nf",
+    "description": "Physical fan speed",
+    "mean_abs_shap": 0.7916528548310154
+   },
+   {
+    "sensor": "s20",
+    "name": "W31",
+    "description": "HPT coolant bleed",
+    "mean_abs_shap": 0.7615848890665624
+   },
+   {
+    "sensor": "n_faults",
+    "name": "n_faults",
+    "description": "n_faults",
+    "mean_abs_shap": 0.031372571151505366
+   },
+   {
+    "sensor": "n_conditions",
+    "name": "n_conditions",
+    "description": "n_conditions",
+    "mean_abs_shap": 0.007571557300834377
+   },
+   {
+    "sensor": "setting3",
+    "name": "setting3",
+    "description": "setting3",
+    "mean_abs_shap": 0.0005653263533712624
+   },
+   {
+    "sensor": "setting2",
+    "name": "setting2",
+    "description": "setting2",
+    "mean_abs_shap": 0.0004138307180296011
+   },
+   {
+    "sensor": "op_cond",
+    "name": "op_cond",
+    "description": "op_cond",
+    "mean_abs_shap": 0.0
+   },
+   {
+    "sensor": "setting1",
+    "name": "setting1",
+    "description": "setting1",
+    "mean_abs_shap": 0.0
+   }
+  ],
+  "by_group": [
+   {
+    "group": "pressure",
+    "mean_abs_shap": 15.10719440451827
+   },
+   {
+    "group": "temperature",
+    "mean_abs_shap": 14.22097435530734
+   },
+   {
+    "group": "flow",
+    "mean_abs_shap": 10.086125984550712
+   },
+   {
+    "group": "speed",
+    "mean_abs_shap": 6.6151021267224515
+   },
+   {
+    "group": "operating/time",
+    "mean_abs_shap": 5.784678121303083
+   }
+  ]
+ },
+ "failure": {
+  "top_features": [
+   {
+    "feature": "s11_dev",
+    "mean_abs_shap": 0.745642553100423
+   },
+   {
+    "feature": "s4_dev",
+    "mean_abs_shap": 0.712224078280239
+   },
+   {
+    "feature": "cycle",
+    "mean_abs_shap": 0.4868774003117573
+   },
+   {
+    "feature": "s2_dev",
+    "mean_abs_shap": 0.3019037396403265
+   },
+   {
+    "feature": "s11_mean5",
+    "mean_abs_shap": 0.2982154738836179
+   },
+   {
+    "feature": "s3_dev",
+    "mean_abs_shap": 0.21429652012484973
+   },
+   {
+    "feature": "s17_dev",
+    "mean_abs_shap": 0.15831437975937723
+   },
+   {
+    "feature": "s4_mean15",
+    "mean_abs_shap": 0.13849507493273164
+   },
+   {
+    "feature": "s3_mean15",
+    "mean_abs_shap": 0.13088369155752644
+   },
+   {
+    "feature": "s8_p2p30",
+    "mean_abs_shap": 0.12887362942198496
+   },
+   {
+    "feature": "s11_slope30",
+    "mean_abs_shap": 0.10273373424141378
+   },
+   {
+    "feature": "s15_dev",
+    "mean_abs_shap": 0.1012302597012653
+   },
+   {
+    "feature": "s2_mean5",
+    "mean_abs_shap": 0.09976598194021291
+   },
+   {
+    "feature": "s14_p2p30",
+    "mean_abs_shap": 0.09858395836818253
+   },
+   {
+    "feature": "s12_std30",
+    "mean_abs_shap": 0.09748135431812815
+   },
+   {
+    "feature": "s4_slope30",
+    "mean_abs_shap": 0.08483591967718275
+   },
+   {
+    "feature": "s17_ewm",
+    "mean_abs_shap": 0.07838380982940918
+   },
+   {
+    "feature": "s2_mean15",
+    "mean_abs_shap": 0.07540353488254654
+   },
+   {
+    "feature": "s8_std30",
+    "mean_abs_shap": 0.07006182488962447
+   },
+   {
+    "feature": "s14_slope30",
+    "mean_abs_shap": 0.06960600415130627
+   },
+   {
+    "feature": "s2_mean30",
+    "mean_abs_shap": 0.06924950710764054
+   },
+   {
+    "feature": "s11_mean30",
+    "mean_abs_shap": 0.06703689389454934
+   },
+   {
+    "feature": "s9_slope30",
+    "mean_abs_shap": 0.06416445328961784
+   },
+   {
+    "feature": "s17_mean5",
+    "mean_abs_shap": 0.0639487896125893
+   },
+   {
+    "feature": "s9_std30",
+    "mean_abs_shap": 0.06374461741852153
+   }
+  ],
+  "by_sensor": [
+   {
+    "sensor": "s11",
+    "name": "Ps30",
+    "description": "HPC outlet static pressure",
+    "mean_abs_shap": 1.495185316067255
+   },
+   {
+    "sensor": "s4",
+    "name": "T50",
+    "description": "LPT outlet temperature",
+    "mean_abs_shap": 1.1736175786371168
+   },
+   {
+    "sensor": "s2",
+    "name": "T24",
+    "description": "LPC outlet temperature",
+    "mean_abs_shap": 0.7069468800563842
+   },
+   {
+    "sensor": "s3",
+    "name": "T30",
+    "description": "HPC outlet temperature",
+    "mean_abs_shap": 0.6316777363206153
+   },
+   {
+    "sensor": "cycle",
+    "name": "cycle",
+    "description": "cycle",
+    "mean_abs_shap": 0.4868774003117573
+   },
+   {
+    "sensor": "s17",
+    "name": "htBleed",
+    "description": "Bleed enthalpy",
+    "mean_abs_shap": 0.47727977782668823
+   },
+   {
+    "sensor": "s15",
+    "name": "BPR",
+    "description": "Bypass ratio",
+    "mean_abs_shap": 0.41384907527554765
+   },
+   {
+    "sensor": "s14",
+    "name": "NRc",
+    "description": "Corrected core speed",
+    "mean_abs_shap": 0.3945488861904922
+   },
+   {
+    "sensor": "s12",
+    "name": "phi",
+    "description": "Fuel flow / Ps30 ratio",
+    "mean_abs_shap": 0.38903204680879544
+   },
+   {
+    "sensor": "s8",
+    "name": "Nf",
+    "description": "Physical fan speed",
+    "mean_abs_shap": 0.3742126651351357
+   },
+   {
+    "sensor": "s9",
+    "name": "Nc",
+    "description": "Physical core speed",
+    "mean_abs_shap": 0.34103345103420807
+   },
+   {
+    "sensor": "s7",
+    "name": "P30",
+    "description": "HPC outlet pressure",
+    "mean_abs_shap": 0.3231739192030915
+   },
+   {
+    "sensor": "s13",
+    "name": "NRf",
+    "description": "Corrected fan speed",
+    "mean_abs_shap": 0.24835187194577116
+   },
+   {
+    "sensor": "s21",
+    "name": "W32",
+    "description": "LPT coolant bleed",
+    "mean_abs_shap": 0.23205269299111012
+   },
+   {
+    "sensor": "s20",
+    "name": "W31",
+    "description": "HPT coolant bleed",
+    "mean_abs_shap": 0.2024195807428638
+   },
+   {
+    "sensor": "setting1",
+    "name": "setting1",
+    "description": "setting1",
+    "mean_abs_shap": 0.01300249237088679
+   },
+   {
+    "sensor": "n_faults",
+    "name": "n_faults",
+    "description": "n_faults",
+    "mean_abs_shap": 0.0037575908698578814
+   },
+   {
+    "sensor": "setting2",
+    "name": "setting2",
+    "description": "setting2",
+    "mean_abs_shap": 0.0012293802902221928
+   },
+   {
+    "sensor": "setting3",
+    "name": "setting3",
+    "description": "setting3",
+    "mean_abs_shap": 0.000962265684185376
+   },
+   {
+    "sensor": "op_cond",
+    "name": "op_cond",
+    "description": "op_cond",
+    "mean_abs_shap": 5.180645702204567e-05
+   },
+   {
+    "sensor": "n_conditions",
+    "name": "n_conditions",
+    "description": "n_conditions",
+    "mean_abs_shap": 0.0
+   }
+  ],
+  "by_group": [
+   {
+    "group": "temperature",
+    "mean_abs_shap": 2.5122421950141165
+   },
+   {
+    "group": "pressure",
+    "mean_abs_shap": 1.8183592352703466
+   },
+   {
+    "group": "flow",
+    "mean_abs_shap": 1.7146331736450053
+   },
+   {
+    "group": "speed",
+    "mean_abs_shap": 1.358146874305607
+   },
+   {
+    "group": "operating/time",
+    "mean_abs_shap": 0.5058809359839316
+   }
+  ]
+ },
+ "operating_conditions": [
+  {
+   "op_cond": 0,
+   "mean_failure_prob": 0.026296431029417904,
+   "actual_fail_rate": 0.02279062943219054,
+   "n": 40894,
+   "altitude_kft": 0.0,
+   "mach": 0.0,
+   "tra": 100.0
+  },
+  {
+   "op_cond": 1,
+   "mean_failure_prob": 0.03069830426422244,
+   "actual_fail_rate": 0.02662565905096661,
+   "n": 11380,
+   "altitude_kft": 35.0,
+   "mach": 0.84,
+   "tra": 100.0
+  },
+  {
+   "op_cond": 2,
+   "mean_failure_prob": 0.02528087028900369,
+   "actual_fail_rate": 0.02179567674230873,
+   "n": 11149,
+   "altitude_kft": 25.0,
+   "mach": 0.62,
+   "tra": 60.0
+  },
+  {
+   "op_cond": 3,
+   "mean_failure_prob": 0.03089406057684203,
+   "actual_fail_rate": 0.028010956967394186,
+   "n": 11317,
+   "altitude_kft": 20.0,
+   "mach": 0.7,
+   "tra": 100.0
+  },
+  {
+   "op_cond": 4,
+   "mean_failure_prob": 0.027792369542113764,
+   "actual_fail_rate": 0.023290825363088914,
+   "n": 11292,
+   "altitude_kft": 10.0,
+   "mach": 0.25,
+   "tra": 100.0
+  },
+  {
+   "op_cond": 5,
+   "mean_failure_prob": 0.029958873175480585,
+   "actual_fail_rate": 0.027352239597137555,
+   "n": 18865,
+   "altitude_kft": 42.0,
+   "mach": 0.84,
+   "tra": 100.0
+  }
+ ],
+ "failure_shap_by_rul_bin": [
+  {
+   "rul_bin": "0-30",
+   "flow": 2.7463637910205456,
+   "operating/time": 0.3077152634552058,
+   "pressure": 3.929635823581845,
+   "speed": 1.6026675835338187,
+   "temperature": 5.228078043300373
+  },
+  {
+   "rul_bin": "31-60",
+   "flow": 0.39611843884484516,
+   "operating/time": -0.2502651058489355,
+   "pressure": 0.6899102372904979,
+   "speed": 0.33389689105673365,
+   "temperature": 1.4227502699999623
+  },
+  {
+   "rul_bin": "61-100",
+   "flow": -0.6002942091485911,
+   "operating/time": 0.03222812905954407,
+   "pressure": -0.8942880249626353,
+   "speed": -0.32006562326334936,
+   "temperature": -0.9493038472941652
+  },
+  {
+   "rul_bin": "101-150",
+   "flow": -0.7834049759360867,
+   "operating/time": 0.2358828158668921,
+   "pressure": -1.21175515092608,
+   "speed": -0.3970335464703914,
+   "temperature": -1.6362650398385126
+  },
+  {
+   "rul_bin": ">150",
+   "flow": -0.7519786332214372,
+   "operating/time": 0.3162929978304078,
+   "pressure": -1.2506087103719514,
+   "speed": -0.32890223082790243,
+   "temperature": -1.900856935596909
+  }
+ ]
+}

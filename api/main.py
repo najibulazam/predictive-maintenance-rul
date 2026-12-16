@@ -1,6 +1,6 @@
 """FastAPI backend for the predictive-maintenance dashboard.
 
-Run:  .venv\\Scripts\\python -m uvicorn api.main:app --reload --port 8000
+Run:  .venv\\Scripts\\python -m uvicorn api.main:app --port 8010
 """
 from __future__ import annotations
 
@@ -174,7 +174,9 @@ def engine(engine_id: str, cycle: int | None = None):
         "history": {k: p[k].round(4).tolist() for k in
                     ("cycle", "pred_rul", "rul", "failure_prob", "health_score", "anomaly_norm")},
         "sensors": {sn: {"label": _sensor_label(sn), "group": C.SENSOR_INFO[sn][2],
-                         "values": raw[sn].round(4).tolist()} for sn in C.SENSORS},
+                         "values": raw[sn].round(4).tolist(),
+                         # condition-normalised + smoothed (what the model sees): z-score units
+                         "normalized": s.F.loc[p.index, f"{sn}_ewm"].round(4).tolist()} for sn in C.SENSORS},
         "sensor_cycles": raw.cycle.tolist(),
         "explanation": ex,
         "explain_latency_ms": round(latency, 2),
