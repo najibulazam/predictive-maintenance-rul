@@ -4,11 +4,12 @@
 
 Download and place under `data/`:
 
-- **NASA C-MAPSS** → `data/CMAPSSData/` (`train_FD00x.txt`, `test_FD00x.txt`, `RUL_FD00x.txt`):
-  [NASA Prognostics Data Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/)
-- **NASA IMS Bearings** → extract the three test archives to `data/extracted/IMS/`, from the same repository.
-- **Paderborn KAt bearing data** → extract the `.rar` files to `data/extracted/paderborn/`:
-  [Paderborn University KAt data center](https://mb.uni-paderborn.de/kat/forschung/kat-datacenter/bearing-datacenter/data-sets-and-download)
+- **NASA C-MAPSS**: unzip `CMAPSSData.zip` to `data/CMAPSSData/` (`train_FD00x.txt`, `test_FD00x.txt`, `RUL_FD00x.txt`).
+  Source: [Zenodo record 15346912](https://zenodo.org/records/15346912).
+- **NASA IMS Bearings**: extract the three test archives to `data/extracted/IMS/`.
+  Source: [data.nasa.gov/dataset/ims-bearings](https://data.nasa.gov/dataset/ims-bearings).
+- **Paderborn bearing data**: extract the 31 `.rar` files (K001–KI21) to `data/extracted/paderborn/`.
+  Source: [Zenodo record 15845309](https://zenodo.org/records/15845309).
 
 ## 2. Python environment
 
@@ -85,5 +86,6 @@ scripts/         training and feature-extraction scripts
 api/main.py      FastAPI backend (also serves the built dashboard)
 frontend/        React + TypeScript + Plotly dashboard (Vite)
 artifacts/       metrics (JSON) and trained models (generated)
-docs/            results, methods, setup, screenshots
+docs/            results, methods, setup
+snaps/           dashboard screenshots used in the README
 ```
